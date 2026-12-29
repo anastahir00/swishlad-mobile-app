@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { ProductCard } from '../../components/common/ProductCard';
-import { mockProducts } from '../../data/products';
+import { Discovery, discover, initial } from './Discovery';
 import { colors, spacing, radius, typography } from '../../theme';
 import type { Product } from '../../types/product';
 
@@ -36,12 +36,15 @@ function CollectionHeader() {
 }
 
 export function ProductGrid({ onOpen, onAdd }: Props) {
+  const [filters, change] = React.useState(initial);
+  const products = discover(filters);
   const { width } = useWindowDimensions();
   const gutter = width < 360 ? spacing.sm : spacing.md;
   const cardWidth = (Math.min(width, 760) - 3 * gutter) / 2;
   return (
     <FlatList
-      data={mockProducts}
+      data={products}
+      keyboardShouldPersistTaps="handled"
       keyExtractor={product => product.id}
       numColumns={2}
       contentContainerStyle={{
@@ -49,7 +52,21 @@ export function ProductGrid({ onOpen, onAdd }: Props) {
         paddingBottom: spacing.xl,
       }}
       columnWrapperStyle={{ gap: gutter, marginBottom: spacing.lg }}
-      ListHeaderComponent={CollectionHeader}
+      ListHeaderComponent={
+        <>
+          <CollectionHeader />
+          <Discovery
+            filters={filters}
+            change={change}
+            count={products.length}
+          />
+        </>
+      }
+      ListEmptyComponent={
+        <Text style={styles.heading}>
+          No matches. Try another search or reset filters.
+        </Text>
+      }
       renderItem={({ item }) => (
         <View style={{ width: cardWidth }}>
           <ProductCard
