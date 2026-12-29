@@ -4,22 +4,16 @@ import { colors, spacing, typography } from '../../theme';
 import type { Product } from '../../types/product';
 import { ProductGrid } from './ProductGrid';
 
-// Contract with #4. The navigator in #2 mounts Home under CartProvider.
-const {
-  useCart,
-}: {
-  useCart: () => { itemCount: number; addItem: (product: Product) => void };
-} = require('../../context/CartContext');
-
 type Props = {
+  itemCount: number;
+  addItem: (product: Product) => void;
   navigation: {
     navigate(route: 'Cart' | 'Account'): void;
     navigate(route: 'ProductDetails', params: { productId: string }): void;
   };
 };
 
-export function HomeScreen({ navigation }: Props) {
-  const { itemCount, addItem } = useCart();
+export function HomeScreen({ navigation, itemCount, addItem }: Props) {
   function add(product: Product) {
     addItem(product);
     ToastAndroid.show(product.name + ' added to cart', ToastAndroid.SHORT);

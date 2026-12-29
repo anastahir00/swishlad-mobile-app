@@ -11,18 +11,11 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
   __esModule: true,
 }));
 const mockAdd = jest.fn();
-let mockCount = 0;
-jest.mock(
-  '../../context/CartContext',
-  () => ({
-    useCart: () => ({ addItem: mockAdd, itemCount: mockCount }),
-  }),
-  { virtual: true },
-);
-
 const navigate = jest.fn();
 let tree: Renderer.ReactTestRenderer;
-const home = <HomeScreen navigation={{ navigate }} />;
+const home = (
+  <HomeScreen addItem={mockAdd} itemCount={0} navigation={{ navigate }} />
+);
 async function render(element: React.ReactElement) {
   await act(() => {
     tree = Renderer.create(element);
@@ -32,7 +25,6 @@ afterEach(async () => {
   await act(() => tree?.unmount());
   jest.restoreAllMocks();
   jest.clearAllMocks();
-  mockCount = 0;
 });
 
 it.each([
@@ -68,8 +60,12 @@ it('adds without navigating and displays cart count and feedback', async () => {
     'Track Jacket added to cart',
     ToastAndroid.SHORT,
   );
-  mockCount = 1;
-  await act(() => tree.update(<HomeScreen navigation={{ navigate }} />));
+
+  await act(() =>
+    tree.update(
+      <HomeScreen addItem={mockAdd} itemCount={1} navigation={{ navigate }} />,
+    ),
+  );
   press('Cart, 1 item');
   press('Account');
   press('Track Jacket, Rs 4,500');
@@ -99,4 +95,33 @@ it('limits long names and handles broken and absent images', async () => {
   expect(fallback()).toBe(true);
   await act(() => tree.update(card('')));
   expect(fallback()).toBe(true);
+});
+it('combines search with categories, price and ordering then resets', async () => {
+  await render(home);
+  const list = () => tree.root.findByType(FlatList).props.data;
+  async function select(label: string) {
+    await act(() => {
+      tree.root.findByProps({ accessibilityLabel: label }).props.onPress();
+    });
+  }
+  const before = mockProducts.map(p => p.id);
+  await select('Price ↓');
+  expect(list()[0].pricePaisa).toBe(520000);
+  await select('Price ↑');
+  expect(list()[0].pricePaisa).toBe(125000);
+  await select('Accessories');
+  await select('Under Rs 2,000');
+  await act(() => {
+    tree.root
+      .findByProps({ accessibilityLabel: 'Search products' })
+      .props.onChangeText(' CAP ');
+  });
+  expect(list()).toEqual([mockProducts[1]]);
+  await select('Outerwear');
+  expect(list()).toHaveLength(0);
+  await select('Clear search');
+  await select('Reset all');
+  expect(list().map((p: (typeof mockProducts)[number]) => p.id)).toEqual(
+    before,
+  );
 });
