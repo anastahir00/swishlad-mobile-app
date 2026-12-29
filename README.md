@@ -1,113 +1,141 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# SwishLad – E-Commerce Mobile Application
 
-# Getting Started
+A React Native-based e-commerce mobile application developed as a university semester project at the **University of Management and Technology (UMT)**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+The project aims to provide customers with a convenient mobile shopping experience, allowing them to explore products, view product details, manage their shopping cart, and proceed through the checkout process.
 
-## Step 1: Start Metro
+## Project Overview
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Project Name:** SwishLad
+- **Project Type:** E-Commerce Mobile Application
+- **Platform:** Android
+- **Framework:** React Native CLI
+- **Language:** TypeScript
+- **React Native Version:** 0.89.1
+- **Development Environment:** Visual Studio Code
+- **University:** University of Management and Technology (UMT)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Team Members
 
-```sh
-# Using npm
+| No. | Name | Roll Number |
+|---|---|---|
+| 1 | Muhammad Anas Tahir | F2024266985 |
+| 2 | Zohaib Ahmad | F2024266251 |
+| 3 | Muhammad Ibrahim Yousaf | F2024266988 |
+| 4 | Azka Butt | F2024266978 |
+| 5 | Muhammad Hasnaat | F2024266999 |
+
+## Planned Features
+
+The application is intended to include the following modules:
+
+- **Product Catalogue:** Browse products in a structured grid layout.
+- **Product Search:** Search for products by name.
+- **Product Details:** View product images, descriptions, prices, and available product information.
+- **Shopping Cart:** Add, remove, and update product quantities.
+- **User Authentication:** Registration and login functionality.
+- **Checkout:** Review cart items and proceed through the checkout process.
+- **API Integration:** Connect with the e-commerce backend to retrieve product and related data.
+- **Data Management:** Manage application data and user interactions.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React Native | Mobile application development |
+| TypeScript | Application programming language |
+| React Hooks | Component state and lifecycle management |
+| React Navigation | Screen navigation (planned) |
+| REST API / WooCommerce API | Backend integration (planned) |
+| Git & GitHub | Version control and collaboration |
+
+## Project Documentation
+
+Detailed documentation of the project is available in the `docs/` directory.
+
+| Document | Description |
+|---|---|
+| [Project Overview](docs/project-overview.md) | Introduction, objectives and scope |
+| [Application Features](docs/features.md) | Planned application functionality |
+| [Technology Stack](docs/technology-stack.md) | Frameworks, tools and libraries |
+| [System Architecture](docs/system-architecture.md) | Application architecture and components |
+| [Requirements (SRS)](docs/requirements.md) | Functional and non-functional requirements |
+| [Database and API](docs/database-and-api.md) | Proposed backend and API integration |
+| [User Guide](docs/user-guide.md) | Expected application usage |
+| [Testing](docs/testing.md) | Testing strategy and test cases |
+| [Team Members](docs/team-members.md) | Project team information |
+
+## Project Structure
+
+```text
+SwishLadApp/
+│
+├── android/             # Android native project
+├── ios/                 # iOS native project
+├── __tests__/           # Application tests
+├── App.tsx              # Main application component
+├── index.js             # Application entry point
+├── package.json         # Dependencies and scripts
+├── tsconfig.json        # TypeScript configuration
+└── README.md            # Project documentation
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (version 22.11.0 or later)
+- npm
+- JDK
+- Android Studio
+- Android SDK
+- React Native development environment
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/anastahir00/swishlad-mobile-app.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd swishlad-mobile-app
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the Metro development server:
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+5. In another terminal, run the Android application:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Make sure an Android device with USB debugging enabled or an Android emulator is connected.
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
+## Development Status
 
-```sh
-# Using npm
-npm run ios
+**Current Status:** Initial project setup completed.
 
-# OR using Yarn
-yarn ios
-```
+The React Native CLI project has been created, dependencies have been installed, and the development environment has been configured. Application modules and backend integration are part of the ongoing development work.
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+## Repository
 
-```sh
-npx react-native spm update
-```
+GitHub: https://github.com/anastahir00/swishlad-mobile-app
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+---
 
-```sh
-npx react-native spm add --deintegrate
-```
-
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Developed by the SwishLad Project Team**  
+**University of Management and Technology (UMT)**
