@@ -5,6 +5,17 @@ import { ProductDetailsScreen, WishlistScreen } from './ProductDetailsScreen';
 import { WishlistProvider } from './WishlistProvider';
 import { mockProducts } from '../../data/products';
 
+// Jest returns testUri for bundled JPEGs instead of a native image URI.
+jest.mock('../../data/products', () => {
+  const actual = jest.requireActual('../../data/products');
+  return {
+    ...actual,
+    getProductById: (id: string) => {
+      const product = actual.getProductById(id);
+      return product && { ...product, imageUrl: 'asset://' + id };
+    },
+  };
+});
 const navigation = { navigate: jest.fn(), goBack: jest.fn() };
 const addItem = jest.fn();
 let tree: Renderer.ReactTestRenderer;
@@ -57,7 +68,9 @@ it('shows the jacket gallery, reviews, saved items and cart action', async () =>
   await tap('Remove Track Jacket');
   expect(has('Save a product to see it here.')).toBe(true);
   await tap('Add to cart');
-  expect(addItem).toHaveBeenCalledWith(mockProducts[0]);
+  expect(addItem).toHaveBeenCalledWith(
+    expect.objectContaining({ id: mockProducts[0].id }),
+  );
   expect(toast).toHaveBeenCalled();
 });
 it('handles a single image with no reviews', async () => {

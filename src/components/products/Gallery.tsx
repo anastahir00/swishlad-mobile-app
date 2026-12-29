@@ -5,6 +5,7 @@ import type { Product } from '../../types/product';
 export function Gallery({ product }: { product: Product }) {
   const [detail, setDetail] = useState(false);
   const [error, setError] = useState(false);
+  // Companion product close-up generated with OpenAI image generation.
   const jacket = product.id === 'track-jacket';
   return (
     <View>
@@ -12,8 +13,12 @@ export function Gallery({ product }: { product: Product }) {
         {product.imageUrl && !error ? (
           <Image
             accessibilityLabel={product.name + (detail ? ' close-up' : '')}
-            source={{ uri: product.imageUrl }}
-            style={[s.image, detail && s.zoom]}
+            source={
+              detail
+                ? require('./jacket-detail.jpg')
+                : { uri: product.imageUrl }
+            }
+            style={s.image}
             onError={() => setError(true)}
           />
         ) : (
@@ -50,7 +55,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   image: { height: '100%', width: '100%' },
-  zoom: { transform: [{ scale: 2.6 }] },
+
   row: { flexDirection: 'row', gap: 12 },
   tab: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
   active: { borderBottomWidth: 3, borderColor: '#244BDB' },
