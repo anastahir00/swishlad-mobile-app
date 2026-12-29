@@ -41,7 +41,9 @@ export function HomeScreen({ navigation }: Props) {
           </Pressable>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={'Cart, ' + itemCount + ' items'}
+            accessibilityLabel={
+              'Cart, ' + itemCount + (itemCount === 1 ? ' item' : ' items')
+            }
             style={styles.link}
             onPress={() => navigation.navigate('Cart')}
           >
