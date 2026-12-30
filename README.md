@@ -137,5 +137,6 @@ GitHub: https://github.com/anastahir00/swishlad-mobile-app
 
 ---
 
+
 **Developed by the SwishLad Project Team**  
 **University of Management and Technology (UMT)**
